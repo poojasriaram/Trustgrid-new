@@ -20,6 +20,7 @@ server_api/
 .DS_Store
 dist/
 *.tar
+*.zip
 *.tsbuildinfo
 data/
 *.db

@@ -270,6 +270,11 @@ const nextConfig = {
         permanent: true,
       },
       {
+        source: '/login',
+        destination: '/auth/login',
+        permanent: true,
+      },
+      {
         source: '/diagnostics',
         destination: '/book-ai-diagnostic',
         permanent: true,

@@ -12,6 +12,7 @@
  */
 
 import { getSupabaseConfig } from '@/lib/services/supabase-leads'
+export { getSupabaseConfig }
 import type { SessionContext } from '@/lib/chat/context-engine'
 import type { StoredChatMessage } from '@/lib/chat/memory-store'
 import type { DbLeadRecord, DbLinkedInConnection, DbLinkedInPost } from '@/lib/db/leads'
