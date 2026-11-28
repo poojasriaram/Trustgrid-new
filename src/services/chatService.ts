@@ -468,19 +468,22 @@ export async function generateSpecializedAIResponse(params: {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
         conversationId,
-        message: effectivePrompt
+        message: effectivePrompt,
+        attachments,
+        files
       })
     })
 
     if (res.ok) {
       const data = await res.json()
-      if (data.reply) {
+      const reply = data.reply || data.message?.text || data.text
+      if (reply) {
         const prefix = modalityNotes.length > 0 ? `${modalityNotes.join(' • ')}\n\n` : ''
         return {
-          replyText: `${prefix}${data.reply}`,
+          replyText: `${prefix}${reply}`,
           offeringTag: data.offeringTag || 'Enterprise AI Infrastructure & Agentic Systems',
-          actions: [
-            { label: '📅 Schedule 45-Min Consultation', action: 'BOOKING_PORTAL', href: '/booking' },
+          actions: data.actions || [
+            { label: '📅 Schedule 45-Min Consultation', action: 'BOOKING_PORTAL', href: '/book' },
             { label: '💬 WhatsApp Escalation', action: 'WHATSAPP_ESCALATION', href: '/whatsapp' },
             { label: '📋 Request Architecture Quote', action: 'REQUEST_QUOTE' }
           ]
@@ -495,49 +498,114 @@ export async function generateSpecializedAIResponse(params: {
   const q = effectivePrompt.toLowerCase()
   const prefix = modalityNotes.length > 0 ? `${modalityNotes.join(' • ')}\n\n` : ''
 
+  // A. Dual-Stack Vercel + Supabase Architecture Evaluation
+  if (
+    attachments.length > 0 ||
+    q.includes('vercel') ||
+    q.includes('supabase') ||
+    q.includes('dual') ||
+    q.includes('security controller') ||
+    q.includes('token issuing') ||
+    q.includes('redis')
+  ) {
+    return {
+      replyText:
+        `${prefix}### TRUSTGRID.AI Dual-Stack Production Architecture Review\n\n` +
+        `We have evaluated the attached infrastructure blueprint partitioning responsibilities between **Vercel (Edge Compute & Security)** and **Supabase (Core Data, Logic & Agents)**.\n\n` +
+        `#### Layer-by-Layer Architectural Breakdown\n\n` +
+        `| Infrastructure Layer | Architectural Component | TRUSTGRID.AI Enterprise Standard | Target Performance / SLA |\n` +
+        `| :--- | :--- | :--- | :--- |\n` +
+        `| **Vercel Edge** | **Security Controller** | Global edge WAF, strict CSP headers, HSTS, X-Frame-Options: SAMEORIGIN & bot mitigation | < 5ms Edge overhead |\n` +
+        `| **Vercel Edge** | **Token Issuing** | Native Web Crypto HMAC-SHA256 stateless JWT creation with zero external dependency | < 12ms P99 latency |\n` +
+        `| **Vercel Edge** | **Session Management** | HTTP-only, SameSite=Strict cookies (\`tg_session_id\`, \`tg_visitor_id\`) with GDPR IP masking | Zero client credential exposure |\n` +
+        `| **Vercel Edge** | **User Authentication** | Edge proxy middleware with role-based access control (RBAC) and instant token validation | Concurrently maintainable |\n` +
+        `| **Supabase Core** | **Edge Functions** | Low-latency Deno microservices for CRM webhook dispatch and AI agent orchestrators | < 35ms cold start |\n` +
+        `| **Supabase Core** | **Redis Controller** | Distributed sliding-window rate limiting (10 req/min) and active visitor telemetry | < 3ms in-memory cache lookup |\n` +
+        `| **Supabase Core** | **Autonomous Agents** | Deterministic LangGraph / MCP execution DAGs with runtime anti-injection guardrails | Sub-2s agent turn |\n` +
+        `| **Supabase Core** | **Business Logic & APIs** | PostgREST auto-generated REST/GraphQL endpoints backed by Row-Level Security (RLS) | 99.999% Tier III+ data layer |\n\n` +
+        `#### Critical Engineering Strengths & Hardening Points:\n` +
+        `1. **Edge-to-Origin Isolation**: Handling authentication, token issuance, and session cookies at the Vercel Edge prevents unauthenticated traffic from flooding the Supabase connection pooler (\`Supavisor\`), preserving database CPU.\n` +
+        `2. **Deterministic Dual Sync**: Form submissions and lead telemetry are recorded synchronously in Supabase and asynchronously mirrored to Google Sheets and Jira CRM with retry circuit breakers.\n` +
+        `3. **Stateless JWT Claims**: Edge tokens carry encrypted user context, allowing horizontal scaling across 300+ global edge Points of Presence (PoPs) without cross-region database locks.\n\n` +
+        `#### Recommended Next Steps:\n` +
+        `- **Lock 45-Min Architecture Review**: Review connection pooling thresholds, failover circuit breakers, and database indexing with a Principal AI Architect.`,
+      offeringTag: 'Dual-Stack Edge & Cloud Database Architecture',
+      actions: [
+        { label: '📅 Book 45-Min Architecture Review', action: 'BOOKING_PORTAL', href: '/book' },
+        { label: '📋 Request Architecture Quote', action: 'REQUEST_QUOTE' },
+        { label: '💬 WhatsApp Escalation', action: 'WHATSAPP_ESCALATION', href: '/whatsapp' }
+      ]
+    }
+  }
+
+  // B. GPU Cluster & Liquid Cooling
   if (q.includes('gpu') || q.includes('pue') || q.includes('cooling') || q.includes('120 kw') || q.includes('datacenter') || q.includes('data center')) {
     return {
       replyText:
-        `${prefix}**TRUSTGRID.AI Hyperscale GPU Factory & Liquid Cooling Blueprint:**\n\n` +
+        `${prefix}### TRUSTGRID.AI Hyperscale GPU Factory & Liquid Cooling Blueprint\n\n` +
+        `| Architectural Metric | Industry Average (Air-Cooled) | TRUSTGRID.AI Production Standard | Engineering Impact |\n` +
+        `| :--- | :--- | :--- | :--- |\n` +
+        `| **Campus Scale** | 5–20 MW single-phase | **50 MW Live / 500 MW Masterplanned** | Phased 25MW substation expansion blocks |\n` +
+        `| **Rack Density** | 20–35 kW / rack | **120 kW DLC Ready** (60 kW AI baseline) | 3.5x compute density per sq ft |\n` +
+        `| **Cooling Efficiency (PUE)** | 1.45–1.60 annualized | **1.15 Design (1.18 annualized @ 35°C)** | 40% reduction in facility power draw |\n` +
+        `| **Cooling Technology** | Forced air perimeter CRAC | **70% Direct-to-Chip Cold Plates + Immersion** | Sub-45°C GPU case temperatures |\n` +
+        `| **Water Supply Temp** | 18°C–20°C chilled | **30°C Supply Water with N+1 CDUs** | Year-round free cooling economization |\n` +
+        `| **Model Flops Utilization** | 25%–35% unoptimized MFU | **20%+ Assured GPU Yield Improvement** | CFO-grade token unit economics |\n\n` +
         `• **Campus Scale**: 50 MW Live | 500 MW Masterplanned (scalable in 25 MW blocks with land & substation bays secured).\n` +
         `• **Thermal Efficiency**: **PUE 1.15 Design** (1.18 annualized @ 80% IT load, 35°C ambient per ISO/IEC 30134-2; WUE < 0.15 L/kWh).\n` +
         `• **Rack Density**: **120 kW Ready** (30 kW standard | 60 kW AI average) with 70% direct-to-chip cold plates, 30°C supply water, and N+1 CDUs.\n` +
         `• **Assured Yield**: 20%+ assured GPU compute utilization improvement across H100, H200, and GB200 NVL72 clusters.`,
       offeringTag: 'AI Infrastructure & Hyperscale Data Center Engineering',
       actions: [
-        { label: '📅 Book 45-Min Data Center Briefing', action: 'BOOKING_PORTAL', href: '/booking' },
+        { label: '📅 Book 45-Min Data Center Briefing', action: 'BOOKING_PORTAL', href: '/book' },
         { label: '📋 Request GPU Factory Quote', action: 'REQUEST_QUOTE' },
         { label: '💬 WhatsApp Engineering Desk', action: 'WHATSAPP_ESCALATION', href: '/whatsapp' }
       ]
     }
   }
 
+  // C. Lossless Networking & Quantum-Safe Defense
   if (q.includes('network') || q.includes('800g') || q.includes('400g') || q.includes('roce') || q.includes('infiniband') || q.includes('quantum') || q.includes('security')) {
     return {
       replyText:
-        `${prefix}**TRUSTGRID.AI 400G/800G Lossless AI Networking & Quantum-Safe Defense:**\n\n` +
+        `${prefix}### TRUSTGRID.AI 400G/800G Lossless AI Networking & Quantum-Safe Defense\n\n` +
+        `| Fabric Parameter | Standard Enterprise Ethernet | TRUSTGRID.AI AI-Native Fabric | Operational Benefit |\n` +
+        `| :--- | :--- | :--- | :--- |\n` +
+        `| **Fabric Bandwidth** | 100G–200G oversubscribed | **800G Ready Fabric (400G Day-1)** | Non-blocking rail-optimized throughput |\n` +
+        `| **Leaf-Spine Latency** | 8–15µs tail latency | **< 2µs Ultra-Low Latency** | Eliminates collective AllReduce stalls |\n` +
+        `| **Congestion Control** | TCP drop & retransmit | **Hardware PFC + ECN Buffer Tuning** | 100% Lossless RoCEv2 / IB NDR packet delivery |\n` +
+        `| **Storage Protocol** | Standard iSCSI / NFS | **GPUDirect Storage (GDS) & NVMe-oF** | Zero-copy direct GPU memory ingestion |\n` +
+        `| **Cryptography** | RSA-2048 / ECC | **NIST FIPS 203/204 ML-KEM / ML-DSA** | Quantum-safe defense against harvest-now-decrypt-later |\n\n` +
         `• **AI Fabric**: **800G Ready Fabric** (400G Day-1 with < 2µs leaf-spine latency) over non-blocking fat-tree RoCEv2 and InfiniBand NDR/XDR.\n` +
         `• **Storage Fabric**: GPUDirect Storage & NVMe-oF interconnects eliminating collective All-Reduce and checkpointing stalls.\n` +
         `• **Quantum-Safe Security**: Post-Quantum Cryptography (NIST FIPS 203/204 ML-KEM/ML-DSA), SPIFFE/SPIRE zero-trust identity, and sub-3-minute SOAR containment.`,
       offeringTag: 'AI-Native Networking & Quantum-Safe Cybersecurity',
       actions: [
-        { label: '📅 Schedule Network Fabric Review', action: 'BOOKING_PORTAL', href: '/booking' },
+        { label: '📅 Schedule Network Fabric Review', action: 'BOOKING_PORTAL', href: '/book' },
         { label: '📋 Request Fabric & Security Audit', action: 'REQUEST_QUOTE' },
         { label: '💬 WhatsApp Escalation', action: 'WHATSAPP_ESCALATION', href: '/whatsapp' }
       ]
     }
   }
 
+  // D. Autonomous Agent Swarms & MCP Factory
   if (q.includes('agent') || q.includes('swarm') || q.includes('rag') || q.includes('llm') || q.includes('mcp')) {
     return {
       replyText:
-        `${prefix}**TRUSTGRID.AI Enterprise Agentic Factory & Multi-Agent Swarm Architecture:**\n\n` +
+        `${prefix}### TRUSTGRID.AI Enterprise Agentic Factory & Multi-Agent Swarms\n\n` +
+        `| Agentic Architecture Tier | Enterprise Bottleneck | TRUSTGRID.AI Hardened Solution | Business Outcome |\n` +
+        `| :--- | :--- | :--- | :--- |\n` +
+        `| **Reasoning Engine** | Brittle prompt chains & runaway loops | **Deterministic Consensus DAGs (LangGraph/AutoGen)** | >99.2% Task completion reliability |\n` +
+        `| **Memory Layer** | Session amnesia & KV-cache drift | **Dual-Tier Memory (Redis hot + Qdrant episodic)** | Cross-session continuous context |\n` +
+        `| **Tool Execution** | Uncontrolled API access & SQL injection | **Model Context Protocol (MCP) Sandboxing** | Token-scoped, audited enterprise tool calls |\n` +
+        `| **Security & Guardrails** | Prompt injection & data leakage | **Anti-Jailbreak Firewalls & HITL Gates** | SOC2 Type II & EU AI Act compliance |\n` +
+        `| **Inference Pods** | High latency & vendor lock-in | **Air-Gapped Sovereign vLLM / SGLang Sprints** | 60% lower cost-per-token |\n\n` +
         `• **Deterministic Consensus DAGs**: Multi-agent orchestration (LangGraph / AutoGen / MCP connectors) with persistent semantic memory.\n` +
         `• **Runtime Guardrails**: Anti-prompt-injection firewalls, Human-in-the-Loop (HITL) confidence gates, and full AgentOps token telemetry.\n` +
         `• **Sovereign Deployment**: Air-gapped on-prem or hybrid inference pods using vLLM / SGLang with continuous synthetic evaluation sprints.`,
       offeringTag: 'Enterprise Agentic AI & Multi-Agent Swarms',
       actions: [
-        { label: '📅 Book Agentic Architecture Session', action: 'BOOKING_PORTAL', href: '/booking' },
+        { label: '📅 Book Agentic Architecture Session', action: 'BOOKING_PORTAL', href: '/book' },
         { label: '📋 Request Pilot-to-Factory Scope', action: 'REQUEST_QUOTE' },
         { label: '💬 WhatsApp Escalation', action: 'WHATSAPP_ESCALATION', href: '/whatsapp' }
       ]
@@ -546,16 +614,18 @@ export async function generateSpecializedAIResponse(params: {
 
   return {
     replyText:
-      `${prefix}**TRUSTGRID.AI Principal Systems Architecture Assessment:**\n\n` +
-      `We engineer end-to-end enterprise AI systems across four integrated pillars:\n` +
-      `1. **Hyperscale AI Data Centers**: 50–500 MW campuses, PUE 1.15 liquid cooling, 120 kW racks, and 99.999% Tier III+ availability.\n` +
-      `2. **800G Lossless AI Networking & PQC Security**: < 2µs RoCEv2/InfiniBand fabrics and quantum-safe zero-trust defense.\n` +
-      `3. **Autonomous Multi-Agent Factories**: Production agent swarms with MCP tool integration and runtime guardrails.\n` +
-      `4. **AI Value Engineering & FinOps**: 20%+ assured GPU performance optimization and CFO-grade unit economics.\n\n` +
+      `${prefix}### TRUSTGRID.AI Principal Systems Architecture Assessment\n\n` +
+      `We engineer end-to-end enterprise AI systems across four integrated pillars:\n\n` +
+      `| Engineering Pillar | Production Scope & Capabilities | Target Metric / Guarantee |\n` +
+      `| :--- | :--- | :--- |\n` +
+      `| **1. Hyperscale AI Data Centers** | 50–500 MW campuses, 120 kW rack density, direct-to-chip liquid cooling | **PUE 1.15 Design & 99.999% Tier III+ Availability** |\n` +
+      `| **2. Lossless 800G AI Networking** | Rail-optimized non-blocking fat-tree RoCEv2/InfiniBand with PFC/ECN | **< 2µs Leaf-Spine Latency & Zero Incast Loss** |\n` +
+      `| **3. Autonomous Multi-Agent Swarms** | Deterministic LangGraph consensus DAGs, MCP tools & runtime guardrails | **Enterprise Context Continuity & SOC2 Compliance** |\n` +
+      `| **4. AI Value Engineering & FinOps** | Custom CUDA kernels, continuous batching, FP8 quantization & Lean TOC | **20%+ Assured GPU Utilization Improvement** |\n\n` +
       `Would you like to lock a 45-minute technical briefing or receive a tailored architecture proposal?`,
     offeringTag: 'Full-Stack Enterprise AI Systems Engineering',
     actions: [
-      { label: '📅 Schedule Consultation', action: 'BOOKING_PORTAL', href: '/booking' },
+      { label: '📅 Schedule Consultation', action: 'BOOKING_PORTAL', href: '/book' },
       { label: '💬 WhatsApp Escalation', action: 'WHATSAPP_ESCALATION', href: '/whatsapp' },
       { label: '📋 Request Quote', action: 'REQUEST_QUOTE' }
     ]

@@ -95,7 +95,7 @@ export function AIArchitectChatbot() {
       storedId = `tg_conv_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 7)}`
       try {
         sessionStorage.setItem('tg_conversation_id', storedId)
-      } catch {}
+      } catch { }
     }
 
     setConversationId(storedId)
@@ -164,7 +164,7 @@ export function AIArchitectChatbot() {
     try {
       sessionStorage.setItem('tg_conversation_id', nextId)
       await fetch(`/api/chat?conversationId=${conversationId}`, { method: 'DELETE' })
-    } catch {}
+    } catch { }
 
     setMessages([
       {
@@ -262,14 +262,14 @@ export function AIArchitectChatbot() {
                     prev.map(m =>
                       m.id === botMsgId
                         ? {
-                            ...m,
-                            text: accumulatedText || m.text,
-                            offeringTag: data.offeringTag,
-                            pageLink: data.pageLink,
-                            suggestedFollowUps: data.suggestedFollowUps,
-                            isLeadPrompt: data.isLeadPrompt,
-                            cta: data.cta
-                          }
+                          ...m,
+                          text: accumulatedText || m.text,
+                          offeringTag: data.offeringTag,
+                          pageLink: data.pageLink,
+                          suggestedFollowUps: data.suggestedFollowUps,
+                          isLeadPrompt: data.isLeadPrompt,
+                          cta: data.cta
+                        }
                         : m
                     )
                   )
@@ -280,7 +280,7 @@ export function AIArchitectChatbot() {
                     }))
                   }
                 }
-              } catch {}
+              } catch { }
             }
           }
         }
@@ -291,14 +291,14 @@ export function AIArchitectChatbot() {
           prev.map(m =>
             m.id === botMsgId
               ? {
-                  ...m,
-                  text: data.message.text,
-                  offeringTag: data.offeringTag,
-                  pageLink: data.pageLink,
-                  suggestedFollowUps: data.suggestedFollowUps,
-                  isLeadPrompt: data.isLeadPrompt,
-                  cta: data.cta
-                }
+                ...m,
+                text: data.message.text,
+                offeringTag: data.offeringTag,
+                pageLink: data.pageLink,
+                suggestedFollowUps: data.suggestedFollowUps,
+                isLeadPrompt: data.isLeadPrompt,
+                cta: data.cta
+              }
               : m
           )
         )
@@ -312,9 +312,9 @@ export function AIArchitectChatbot() {
           prev.map(m =>
             m.id === botMsgId
               ? {
-                  ...m,
-                  text: 'I encountered a brief connection issue. You can retry your question or speak directly with an AI Architect.'
-                }
+                ...m,
+                text: 'I encountered a brief connection issue. You can retry your question or speak directly with an AI Architect.'
+              }
               : m
           )
         )
@@ -512,6 +512,23 @@ export function AIArchitectChatbot() {
             </div>
 
             <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
+              {/* Open Dedicated Studio /chat */}
+              <Link
+                href="/chat"
+                title="Open Dedicated AI Architect Desk (/chat) for Multimodal Screenshots & Voice Notes"
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  color: '#38bdf8',
+                  padding: '4px',
+                  borderRadius: '4px',
+                  display: 'flex',
+                  alignItems: 'center'
+                }}
+              >
+                <ArrowUpRight size={14} />
+              </Link>
+
               {/* Reset Context */}
               <button
                 onClick={handleClearContext}
@@ -965,9 +982,21 @@ export function AIArchitectChatbot() {
                 <input
                   ref={inputRef}
                   type="text"
-                  placeholder="Ask a technical or architectural question..."
+                  placeholder="Ask an architecture question or paste screenshot..."
                   value={inputVal}
                   onChange={(e) => setInputVal(e.target.value)}
+                  onPaste={(e) => {
+                    const items = e.clipboardData?.items
+                    if (items) {
+                      for (let i = 0; i < items.length; i++) {
+                        if (items[i].type.startsWith('image/')) {
+                          e.preventDefault()
+                          window.location.href = '/chat'
+                          return
+                        }
+                      }
+                    }
+                  }}
                   onKeyDown={(e) => {
                     if (e.key === 'Enter') {
                       e.preventDefault()

@@ -322,6 +322,7 @@ function ChatWorkspaceInner() {
             setSubmittedLeadId(null)
             setIsQuoteModalOpen(true)
           }}
+          onOpenImagePreview={(url, name) => setLightboxImage({ url, name })}
         />
       </div>
 
