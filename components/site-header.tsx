@@ -501,6 +501,129 @@ export const cybersecurityThematicGroups: ThematicGroup[] = [
   }
 ]
 
+export const postQuantumThematicGroups: ThematicGroup[] = [
+  {
+    id: 'pqc-assessment-discovery',
+    title: 'Assessment, Discovery & CBOM',
+    badge: 'DISCOVERY',
+    icon: Search,
+    items: [
+      {
+        id: 'pqc-readiness-assessment',
+        label: 'Quantum Readiness Assessment',
+        tooltip: 'Current state analysis, enterprise risk assessment & executive recommendations',
+        desc: 'Current state analysis, enterprise risk assessment, cryptographic maturity review, and executive recommendations.',
+        icon: ShieldCheck,
+        href: '/solutions/post-quantum-cryptography#quantum-readiness-assessment'
+      },
+      {
+        id: 'pqc-crypto-discovery',
+        label: 'Cryptographic Discovery & Inventory',
+        tooltip: 'Algorithm discovery, certificate inventory & crypto dependency mapping',
+        desc: 'Algorithm discovery, certificate inventory, key management review, and cryptographic dependency mapping.',
+        icon: Search,
+        href: '/solutions/post-quantum-cryptography#cryptographic-discovery-inventory'
+      },
+      {
+        id: 'pqc-cbom',
+        label: 'Cryptographic Bill of Materials (CBOM)',
+        tooltip: 'Enterprise CBOM across applications, infrastructure & AI systems',
+        desc: 'Enterprise CBOM creation spanning application discovery, infrastructure discovery, and AI system discovery.',
+        icon: FileText,
+        href: '/solutions/post-quantum-cryptography#cryptographic-bill-of-materials'
+      },
+      {
+        id: 'pqc-challenge',
+        label: 'The Enterprise Quantum Challenge',
+        tooltip: 'HNDL attacks, RSA/ECC exposure, shadow crypto & AI risks',
+        desc: 'Harvest Now Decrypt Later exposure, RSA/ECC dependencies, certificate sprawl, shadow cryptography, and AI risks.',
+        icon: ShieldAlert,
+        href: '/solutions/post-quantum-cryptography#challenge'
+      }
+    ]
+  },
+  {
+    id: 'pqc-migration-protection',
+    title: 'Migration, AI & Network Security',
+    badge: 'QUANTUM-SAFE',
+    icon: Lock,
+    items: [
+      {
+        id: 'pqc-migration-strategy',
+        label: 'Post-Quantum Migration Strategy',
+        tooltip: 'Migration planning, prioritization model & transition architecture',
+        desc: 'Migration planning, prioritization model, risk reduction roadmap, and hybrid transition architecture.',
+        icon: Compass,
+        href: '/solutions/post-quantum-cryptography#post-quantum-migration-strategy'
+      },
+      {
+        id: 'pqc-ai-security',
+        label: 'Quantum-Safe AI Security',
+        tooltip: 'Secure AI agent communications, model integrity & agent identity',
+        desc: 'Secure AI agent communications, AI model integrity, trust frameworks, and agent identity protections.',
+        icon: Bot,
+        href: '/solutions/post-quantum-cryptography#quantum-safe-ai-security'
+      },
+      {
+        id: 'pqc-network-security',
+        label: 'Quantum-Safe Network Security',
+        tooltip: 'Secure communications, quantum-safe networking & crypto agility',
+        desc: 'Secure communications, quantum-safe networking, line-rate data protection, and enterprise crypto agility.',
+        icon: Network,
+        href: '/solutions/post-quantum-cryptography#quantum-safe-network-security'
+      },
+      {
+        id: 'pqc-managed-program',
+        label: 'Managed Quantum Readiness Program',
+        tooltip: 'Continuous assessment, compliance monitoring & governance',
+        desc: 'Continuous cryptographic assessment, compliance monitoring, governance, and ongoing roadmap updates.',
+        icon: Workflow,
+        href: '/solutions/post-quantum-cryptography#managed-quantum-readiness-program'
+      }
+    ]
+  },
+  {
+    id: 'pqc-framework-industries',
+    title: 'Framework, Industries & Outcomes',
+    badge: 'EXECUTION',
+    icon: Layers,
+    items: [
+      {
+        id: 'pqc-readiness-framework',
+        label: '6-Phase Quantum Readiness Framework',
+        tooltip: 'Discover, Assess, Prioritize, Modernize, Deploy & Govern',
+        desc: 'Structured 6-phase cryptographic modernization lifecycle from Discover and Assess through Deploy and Govern.',
+        icon: Layers,
+        href: '/solutions/post-quantum-cryptography#framework'
+      },
+      {
+        id: 'pqc-industry-applications',
+        label: '10 Regulated Industry Applications',
+        tooltip: 'Banking, Healthcare, Government, Defense, AI Factories & Cloud',
+        desc: 'Challenges, quantum risk, and business outcomes across Banking, Healthcare, Government, Defense, Telecom, Energy & AI Factories.',
+        icon: Building2,
+        href: '/solutions/post-quantum-cryptography#industries'
+      },
+      {
+        id: 'pqc-business-outcomes',
+        label: 'Measurable Business Outcomes',
+        tooltip: 'Cryptographic visibility, crypto agility & regulatory preparedness',
+        desc: 'Enhanced cryptographic visibility, reduced future security exposure, crypto agility, and stronger AI security posture.',
+        icon: TrendingUp,
+        href: '/solutions/post-quantum-cryptography#outcomes'
+      },
+      {
+        id: 'pqc-book-assessment',
+        label: 'Book Quantum Readiness Assessment',
+        tooltip: 'Schedule Assessment, Talk To An Architect or Request Executive Briefing',
+        desc: 'Start your quantum readiness journey with TRUSTGRID.AI Principal Quantum Security Architects.',
+        icon: Target,
+        href: '/solutions/post-quantum-cryptography#quantum-readiness-intake'
+      }
+    ]
+  }
+]
+
 export const networkingCategories = networkingThematicGroups.flatMap((g) => g.items)
 export const cybersecurityCategories = cybersecurityThematicGroups.flatMap((g) => g.items)
 
@@ -2841,7 +2964,8 @@ export function SiteHeader() {
   const [mobileSection, setMobileSection] = useState<string | null>(null)
   const [mobileDomainNetOpen, setMobileDomainNetOpen] = useState(true)
   const [mobileDomainCyberOpen, setMobileDomainCyberOpen] = useState(true)
-  const [desktopActiveDomain, setDesktopActiveDomain] = useState<'networking' | 'cybersecurity'>('networking')
+  const [mobileDomainPqcOpen, setMobileDomainPqcOpen] = useState(true)
+  const [desktopActiveDomain, setDesktopActiveDomain] = useState<'networking' | 'cybersecurity' | 'post-quantum'>('networking')
   const [desktopPracticeTab, setDesktopPracticeTab] = useState<'engineering' | 'functional' | 'industry' | 'engagement' | 'value'>('engineering')
   const [desktopValueTab, setDesktopValueTab] = useState<string>('framework')
   const [desktopAgenticTab, setDesktopAgenticTab] = useState<string>('cognitive')
@@ -2849,6 +2973,7 @@ export function SiteHeader() {
   const [mobileOpenGroups, setMobileOpenGroups] = useState<Record<string, boolean>>({
     'datacenter-cloud-fabric': true,
     'threat-detection-defense': true,
+    'pqc-assessment-discovery': true,
     'delivery-frameworks': true,
     'cognitive-architecture-swarms': true,
     'company-leadership': true,
@@ -3666,6 +3791,28 @@ export function SiteHeader() {
                       </div>
                       <ChevronRight size={12} className="tg-tab-chevron" />
                     </button>
+
+                    <Link
+                      href="/solutions/post-quantum-cryptography"
+                      role="tab"
+                      aria-selected={desktopActiveDomain === 'post-quantum'}
+                      className={`tg-domain-tab-btn ${desktopActiveDomain === 'post-quantum' ? 'active-networking' : ''}`}
+                      style={{ textDecoration: 'none' }}
+                      onMouseEnter={() => setDesktopActiveDomain('post-quantum')}
+                      onFocus={() => setDesktopActiveDomain('post-quantum')}
+                      onClick={closeAll}
+                    >
+                      <div className="tg-domain-tab-left">
+                        <div
+                          className={`tg-tab-icon-box ${desktopActiveDomain === 'post-quantum' ? 'tg-icon-cyber' : ''}`}
+                          style={desktopActiveDomain !== 'post-quantum' ? { background: '#f1f5f9', color: '#64748b' } : undefined}
+                        >
+                          <Lock size={14} />
+                        </div>
+                        <span className="tg-tab-title">Post-Quantum Cryptography</span>
+                      </div>
+                      <ChevronRight size={12} className="tg-tab-chevron" />
+                    </Link>
                   </div>
                 </div>
 
@@ -3697,12 +3844,22 @@ export function SiteHeader() {
                           flexShrink: 0
                         }}
                       >
-                        {desktopActiveDomain === 'networking' ? <Network size={13} /> : <ShieldCheck size={13} />}
+                        {desktopActiveDomain === 'networking' ? (
+                          <Network size={13} />
+                        ) : desktopActiveDomain === 'post-quantum' ? (
+                          <Lock size={13} />
+                        ) : (
+                          <ShieldCheck size={13} />
+                        )}
                       </div>
                       <div style={{ minWidth: 0 }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                           <h4 style={{ margin: 0, fontSize: '12.5px', fontWeight: 700, color: '#0f172a' }}>
-                            {desktopActiveDomain === 'networking' ? 'AI Networking Architecture' : 'AI Cybersecurity Architecture'}
+                            {desktopActiveDomain === 'networking'
+                              ? 'AI Networking Architecture'
+                              : desktopActiveDomain === 'post-quantum'
+                              ? 'Post-Quantum Cryptography & Quantum-Safe Security Engineering'
+                              : 'AI Cybersecurity Architecture'}
                           </h4>
                           <span
                             style={{
@@ -3714,24 +3871,34 @@ export function SiteHeader() {
                               borderRadius: '4px'
                             }}
                           >
-                            {desktopActiveDomain === 'networking' ? 'ROCEV2 & 800G FABRIC' : 'ZERO TRUST & AI-SOC'}
+                            {desktopActiveDomain === 'networking'
+                              ? 'ROCEV2 & 800G FABRIC'
+                              : desktopActiveDomain === 'post-quantum'
+                              ? 'NIST PQC & CBOM'
+                              : 'ZERO TRUST & AI-SOC'}
                           </span>
                         </div>
                         <p style={{ margin: '1px 0 0', fontSize: '10.5px', color: '#64748b', lineHeight: 1.25 }}>
                           {desktopActiveDomain === 'networking'
                             ? 'Ultra-low latency RoCEv2, WiFi 7, DWDM & space NTN fabric'
+                            : desktopActiveDomain === 'post-quantum'
+                            ? 'Quantum Readiness Assessment, Enterprise CBOM, Crypto Agility & Quantum-Safe AI/Network Security'
                             : 'Zero-trust IAM, continuous UEBA, SOAR & EDR runtime defense'}
                         </p>
                       </div>
                     </div>
 
                     <Link
-                      href="/solutions/ai-networking-cybersecurity"
+                      href={
+                        desktopActiveDomain === 'post-quantum'
+                          ? '/solutions/post-quantum-cryptography'
+                          : '/solutions/ai-networking-cybersecurity'
+                      }
                       className="isi-footer-action"
                       style={{ fontSize: '10.5px', padding: '3px 8px', flexShrink: 0 }}
                       onClick={closeAll}
                     >
-                      <span>Explore Solutions →</span>
+                      <span>{desktopActiveDomain === 'post-quantum' ? 'Open PQC Solution →' : 'Explore Solutions →'}</span>
                       <ArrowRight size={11} />
                     </Link>
                   </div>
@@ -3746,9 +3913,14 @@ export function SiteHeader() {
                     }}
                   >
                     <div className="tg-thematic-columns-3" style={{ width: '100%' }}>
-                      {(desktopActiveDomain === 'networking' ? networkingThematicGroups : cybersecurityThematicGroups).map((group) => {
+                      {(desktopActiveDomain === 'networking'
+                        ? networkingThematicGroups
+                        : desktopActiveDomain === 'post-quantum'
+                        ? postQuantumThematicGroups
+                        : cybersecurityThematicGroups
+                      ).map((group) => {
                         const GroupIcon = group.icon
-                        const isCyber = desktopActiveDomain === 'cybersecurity'
+                        const isCyber = desktopActiveDomain === 'cybersecurity' || desktopActiveDomain === 'post-quantum'
                         return (
                           <div key={group.id} className="tg-category-col">
                             <div className="tg-category-col-header">
@@ -3798,11 +3970,19 @@ export function SiteHeader() {
                   <span>One common nervous system: unified NOC/SOC intelligence from WiFi 7 to hyperscale</span>
                 </div>
                 <Link
-                  href="/solutions/ai-networking-cybersecurity"
+                  href={
+                    desktopActiveDomain === 'post-quantum'
+                      ? '/solutions/post-quantum-cryptography'
+                      : '/solutions/ai-networking-cybersecurity'
+                  }
                   className="isi-footer-action"
                   onClick={closeAll}
                 >
-                  <span>Explore Master Solutions</span>
+                  <span>
+                    {desktopActiveDomain === 'post-quantum'
+                      ? 'Explore Post-Quantum Cryptography'
+                      : 'Explore Master Solutions'}
+                  </span>
                   <ArrowUpRight size={13} />
                 </Link>
               </div>
@@ -3999,6 +4179,7 @@ export function SiteHeader() {
                     { label: 'AI Agentic Enterprise', category: 'SOLUTIONS', desc: 'Multi-agent swarms, deterministic DAGs, persistent memory & MCP', href: '/solutions/ai-agentic-factory', icon: Bot },
                     { label: 'AI Infrastructure Engineering', category: 'SOLUTIONS', desc: '30–100kW liquid-cooled AI factories, GPU cluster tuning & DCIM', href: '/solutions/ai-infra-engineering', icon: Cpu },
                     { label: 'AI Network & Cybersecurity', category: 'SOLUTIONS', desc: 'Lossless RoCEv2/InfiniBand fabrics & L1–L7 quantum-safe defense', href: '/solutions/ai-networking-cybersecurity', icon: ShieldCheck },
+                    { label: 'Post-Quantum Cryptography & Quantum-Safe Security', category: 'SOLUTIONS', desc: 'Quantum Readiness Assessment, Enterprise CBOM, Crypto Agility, Quantum-Safe AI & Networking', href: '/solutions/post-quantum-cryptography', icon: Lock },
                     // Personas
                     { label: 'Chief Information Officer (CIO)', category: 'PERSONAS', desc: 'Infrastructure modernization, hybrid clouds, FinOps & governance', href: '/book-ai-diagnostic?role=cio#diagnostic-form-section', icon: Users },
                     { label: 'Chief Technology Officer (CTO)', category: 'PERSONAS', desc: 'AI architecture, platform engineering, kernel tuning & Blackwell scale', href: '/book-ai-diagnostic?role=cto#diagnostic-form-section', icon: Cpu },
@@ -4484,6 +4665,80 @@ export function SiteHeader() {
                                 </div>
                                 <div className="flex items-center gap-1.5 shrink-0">
                                   <span className="mobile-group-count">4</span>
+                                  <ChevronDown size={12} className={`chevron-icon transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+                                </div>
+                              </button>
+
+                              {isOpen && (
+                                <div className="mobile-group-body">
+                                  {group.items.map((item) => {
+                                    const ItemIcon = item.icon
+                                    return (
+                                      <Link
+                                        key={item.id}
+                                        href={item.href}
+                                        className="mobile-cap-card"
+                                        onClick={(e) => handleNavClick(e, item.href)}
+                                      >
+                                        <div className="mobile-cap-icon mobile-cap-icon-cyber">
+                                          <ItemIcon size={12} />
+                                        </div>
+                                        <div className="mobile-cap-info">
+                                          <span className="mobile-cap-title">{item.label}</span>
+                                        </div>
+                                      </Link>
+                                    )
+                                  })}
+                                </div>
+                              )}
+                            </div>
+                          )
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Expandable Section 3: Post-Quantum Cryptography */}
+                  <div className="mobile-domain-section mt-2">
+                    <button
+                      type="button"
+                      className="mobile-domain-accordion-btn"
+                      onClick={() => setMobileDomainPqcOpen(!mobileDomainPqcOpen)}
+                      aria-expanded={mobileDomainPqcOpen}
+                    >
+                      <div className="flex items-center gap-2">
+                        <Lock size={14} className="text-indigo-600" />
+                        <span>Post-Quantum Cryptography</span>
+                      </div>
+                      <ChevronDown size={14} className={`chevron-icon transition-transform ${mobileDomainPqcOpen ? 'rotate-180' : ''}`} />
+                    </button>
+
+                    {mobileDomainPqcOpen && (
+                      <div className="mobile-domain-content">
+                        <Link
+                          href="/solutions/post-quantum-cryptography"
+                          className="mobile-sublink font-semibold text-indigo-600 mb-1"
+                          onClick={closeAll}
+                        >
+                          <span>→ Open Post-Quantum Cryptography &amp; Quantum-Safe Security</span>
+                        </Link>
+                        {postQuantumThematicGroups.map((group) => {
+                          const GroupIcon = group.icon
+                          const isOpen = !!mobileOpenGroups[group.id]
+                          return (
+                            <div key={group.id} className="mobile-group-wrapper">
+                              <button
+                                type="button"
+                                className="mobile-group-accordion-btn"
+                                onClick={() => toggleMobileGroup(group.id)}
+                                aria-expanded={isOpen}
+                              >
+                                <div className="flex items-center gap-2 min-w-0">
+                                  <GroupIcon size={12} className="text-indigo-600 shrink-0" />
+                                  <span className="truncate">{group.title}</span>
+                                </div>
+                                <div className="flex items-center gap-1.5 shrink-0">
+                                  <span className="mobile-group-count">{group.items.length}</span>
                                   <ChevronDown size={12} className={`chevron-icon transition-transform ${isOpen ? 'rotate-180' : ''}`} />
                                 </div>
                               </button>
